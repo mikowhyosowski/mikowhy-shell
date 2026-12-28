@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Restore windows after login
+Exec=@DIR@/restore-windows.sh
+Hidden=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true
