@@ -3,6 +3,15 @@
 # Wymaga rozszerzenia Window Calls: D-Bus org.gnome.Shell.Extensions.Windows
 set -euo pipefail
 
+# rozszerzenie musi być załadowane w shellu (po instalacji: wyloguj i zaloguj się)
+gdbus introspect --session --dest org.gnome.Shell \
+  --object-path /org/gnome/Shell/Extensions/Windows 2>/dev/null \
+  | grep -q "interface org.gnome.Shell.Extensions.Windows" || {
+    echo "ERR: Window Calls nie jest załadowany w GNOME Shell." >&2
+    echo "Wyloguj się i zaloguj ponownie (na Wayland shell nie przeładowuje rozszerzeń w miejscu), potem odpal ponownie." >&2
+    exit 1
+  }
+
 OUT="$HOME/.config/window-snapshot.json"
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT

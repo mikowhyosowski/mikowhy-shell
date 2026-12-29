@@ -8,6 +8,13 @@ SNAP="$HOME/.config/window-snapshot.json"
 
 sleep 10  # start sesji graficznej
 
+gdbus introspect --session --dest org.gnome.Shell \
+  --object-path /org/gnome/Shell/Extensions/Windows 2>/dev/null \
+  | grep -q "interface org.gnome.Shell.Extensions.Windows" || {
+    echo "ERR: Window Calls nie jest załadowany — pomijam restore." >&2
+    exit 1
+  }
+
 list() {
   gdbus call --session --dest org.gnome.Shell \
     --object-path /org/gnome/Shell/Extensions/Windows \
